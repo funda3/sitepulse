@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SitePulse | Website Audit Scorecard</title>
+    <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F0F2F5;
+    color: #1A1A1A;
+    min-height: 100vh;
+  }
+
+  #header {
+    background: #0D0D0D;
+    border-bottom: 4px solid #E11D1C;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #header-icon {
+    background: #E11D1C;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  #header-title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  #header-subtitle {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  #main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  #client-form {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-left: 4px solid #E11D1C;
+  }
+
+  #client-form h2 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E11D1C;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #666666;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  .form-field input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #DDDDDD;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-field input:focus {
+    border-color: #E11D1C;
+  }
+
+  /* ── SCORING GRID ── */
+  #scoring-grid { display: grid; gap: 12px; margin-bottom: 20px; }
+
+  .category-block {
+    background: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .category-header {
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .category-name {
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .category-dots { display: flex; gap: 8px; }
+
+  .category-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #FFFFFF;
+    font-weight: 800;
+  }
+
+  .pillar-row {
+    padding: 14px 20px;
+    border-bottom: 1px solid #F0F2F5;
+  }
+
+  .pillar-row:last-child { border-bottom: none; }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pillar-icon { font-size: 22px; width: 36px; text-align: center; }
+
+  .pillar-info { flex: 1; }
+
+  .pillar-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1A1A1A;
+    margin-bottom: 2px;
+  }
+
+  .pillar-desc { font-size: 11.5px; color: #888888; }
+
+  .score-buttons { display: flex; gap: 6px; }
+
+  .score-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    border: 2px solid #DDDDDD;
+    background: #FAFAFA;
+    color: #666666;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .score-btn:hover { border-color: #E11D1C; color: #E11D1C; }
+
+  /* ── PROGRESS & GENERATE ── */
+  #progress-counter {
+    text-align: center;
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  #generate-btn {
+    width: 100%;
+    padding: 16px;
+    background: #CCCCCC;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: not-allowed;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    transition: all 0.2s;
+  }
+
+  /* ── REPORT SECTION ── */
+  #report-section { display: none; }
+
+  #score-banner {
+    display: none;
+    background: #0D0D0D;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-bottom: 4px solid #E11D1C;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  #bar-chart-section {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .chart-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #E11D1C;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .bar-icon { font-size: 16px; width: 22px; text-align: center; }
+
+  .bar-name {
+    width: 185px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #444444;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    background: #F0F2F5;
+    border-radius: 4px;
+    height: 22px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    transition: width 0.6s ease;
+  }
+
+  .bar-value {
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .bar-tag {
+    width: 76px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* ── RESET BUTTON ── */
+  #reset-btn {
+    display: block;
+    margin: 0 auto 40px;
+    padding: 12px 32px;
+    background: transparent;
+    border: 2px solid #E11D1C;
+    color: #E11D1C;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  #reset-btn:hover {
+    background: #E11D1C;
+    color: #FFFFFF;
+  }
+</style>
+  </head>
+  <body>
+    <div id="app">
+
+      <div id="header">
+        <div id="header-icon">🌐</div>
+        <div>
+          <div id="header-title">SITEPULSE</div>
+          <div id="header-subtitle">WEBSITE AUDIT SCORECARD — 10-PILLAR FRAMEWORK</div>
+        </div>
+      </div>
+
+      <div id="main">
+        <div id="client-form">
+          <h2>AUDIT DETAILS</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="input-url">WEBSITE URL</label>
+              <input type="text" id="input-url" placeholder="e.g. www.clientsite.co.za" />
+            </div>
+            <div class="form-field">
+              <label for="input-client">CLIENT / COMPANY NAME</label>
+              <input type="text" id="input-client" placeholder="e.g. Mmakgoge Group" />
+            </div>
+            <div class="form-field">
+              <label for="input-auditor">AUDITOR NAME</label>
+              <input type="text" id="input-auditor" placeholder="e.g. SitePulse Consulting" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scoring-grid">
+
+        <!-- FOUNDATION -->
+        <div class="category-block">
+          <div class="category-header" style="background:#1A3A5C;">
+            <span class="category-name">FOUNDATION</span>
+            <div class="category-dots">
+              <div class="category-dot" id="dot-1">—</div>
+              <div class="category-dot" id="dot-2">—</div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">⚡</div>
+              <div class="pillar-info">
+                <div class="pillar-name">1. Performance &amp; Speed</div>
+                <div class="pillar-desc">Page load speed, Core Web Vitals, CDN, image optimisation, caching</div>
+              </div>
+              <div class="score-buttons" id="btns-1">
+                <button class="score-btn" data-pillar="1" data-score="1">1</button>
+                <button class="score-btn" data-pillar="1" data-score="2">2</button>
+                <button class="score-btn" data-pillar="1" data-score="3">3</button>
+                <button class="score-btn" data-pillar="1" data-score="4">4</button>
+                <button class="score-btn" data-pillar="1" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">🖥️</div>
+              <div class="pillar-info">
+                <div class="pillar-name">2. Uptime &amp; Reliable Hosting</div>
+                <div class="pillar-desc">Server reliability, uptime monitoring, hosting quality, SA-based servers</div>
+              </div>
+              <div class="score-buttons" id="btns-2">
+                <button class="score-btn" data-pillar="2" data-score="1">1</button>
+                <button class="score-btn" data-pillar="2" data-score="2">2</button>
+                <button class="score-btn" data-pillar="2" data-score="3">3</button>
+                <button class="score-btn" data-pillar="2" data-score="4">4</button>
+                <button class="score-btn" data-pillar="2" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTECTION -->
+        <div class="category-block">
+          <div class="category-header" style="background:#E11D1C;">
+            <span class="category-name">PROTECTION</span>
+            <div class="category-dots">
+              <div class="category-dot" id="dot-3">—</div>
+              <div class="category-dot" id="dot-4">—</div>
+              <div class="category-dot" id="dot-5">—</div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">💾</div>
+              <div class="pillar-info">
+                <div class="pillar-name">3. Backup &amp; Disaster Recovery</div>
+                <div class="pillar-desc">Automated backups, off-server storage, restore testing, staging environment</div>
+              </div>
+              <div class="score-buttons" id="btns-3">
+                <button class="score-btn" data-pillar="3" data-score="1">1</button>
+                <button class="score-btn" data-pillar="3" data-score="2">2</button>
+                <button class="score-btn" data-pillar="3" data-score="3">3</button>
+                <button class="score-btn" data-pillar="3" data-score="4">4</button>
+                <button class="score-btn" data-pillar="3" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">🛡️</div>
+              <div class="pillar-info">
+                <div class="pillar-name">4. Security &amp; WAF</div>
+                <div class="pillar-desc">Web Application Firewall, malware scanning, brute force protection, hardening</div>
+              </div>
+              <div class="score-buttons" id="btns-4">
+                <button class="score-btn" data-pillar="4" data-score="1">1</button>
+                <button class="score-btn" data-pillar="4" data-score="2">2</button>
+                <button class="score-btn" data-pillar="4" data-score="3">3</button>
+                <button class="score-btn" data-pillar="4" data-score="4">4</button>
+                <button class="score-btn" data-pillar="4" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">🔒</div>
+              <div class="pillar-info">
+                <div class="pillar-name">5. SSL Encryption &amp; Data Protection</div>
+                <div class="pillar-desc">SSL certificate, HTTPS enforcement, data encryption, secure form handling</div>
+              </div>
+              <div class="score-buttons" id="btns-5">
+                <button class="score-btn" data-pillar="5" data-score="1">1</button>
+                <button class="score-btn" data-pillar="5" data-score="2">2</button>
+                <button class="score-btn" data-pillar="5" data-score="3">3</button>
+                <button class="score-btn" data-pillar="5" data-score="4">4</button>
+                <button class="score-btn" data-pillar="5" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROL -->
+        <div class="category-block">
+          <div class="category-header" style="background:#2C5F8A;">
+            <span class="category-name">CONTROL</span>
+            <div class="category-dots">
+              <div class="category-dot" id="dot-6">—</div>
+              <div class="category-dot" id="dot-7">—</div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">🔑</div>
+              <div class="pillar-info">
+                <div class="pillar-name">6. Access Control &amp; Environments</div>
+                <div class="pillar-desc">User roles, least privilege, staging environment, admin activity logging</div>
+              </div>
+              <div class="score-buttons" id="btns-6">
+                <button class="score-btn" data-pillar="6" data-score="1">1</button>
+                <button class="score-btn" data-pillar="6" data-score="2">2</button>
+                <button class="score-btn" data-pillar="6" data-score="3">3</button>
+                <button class="score-btn" data-pillar="6" data-score="4">4</button>
+                <button class="score-btn" data-pillar="6" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">📊</div>
+              <div class="pillar-info">
+                <div class="pillar-name">7. Monitoring &amp; Analytics</div>
+                <div class="pillar-desc">Google Analytics 4, Search Console, uptime monitoring, conversion tracking</div>
+              </div>
+              <div class="score-buttons" id="btns-7">
+                <button class="score-btn" data-pillar="7" data-score="1">1</button>
+                <button class="score-btn" data-pillar="7" data-score="2">2</button>
+                <button class="score-btn" data-pillar="7" data-score="3">3</button>
+                <button class="score-btn" data-pillar="7" data-score="4">4</button>
+                <button class="score-btn" data-pillar="7" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROWTH -->
+        <div class="category-block">
+          <div class="category-header" style="background:#1B8A3E;">
+            <span class="category-name">GROWTH</span>
+            <div class="category-dots">
+              <div class="category-dot" id="dot-8">—</div>
+              <div class="category-dot" id="dot-9">—</div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">🔍</div>
+              <div class="pillar-info">
+                <div class="pillar-name">8. SEO Architecture</div>
+                <div class="pillar-desc">URL structure, sitemaps, schema markup, meta tags, local SEO, Google Business Profile</div>
+              </div>
+              <div class="score-buttons" id="btns-8">
+                <button class="score-btn" data-pillar="8" data-score="1">1</button>
+                <button class="score-btn" data-pillar="8" data-score="2">2</button>
+                <button class="score-btn" data-pillar="8" data-score="3">3</button>
+                <button class="score-btn" data-pillar="8" data-score="4">4</button>
+                <button class="score-btn" data-pillar="8" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">📱</div>
+              <div class="pillar-info">
+                <div class="pillar-name">9. Mobile &amp; Accessibility</div>
+                <div class="pillar-desc">Responsive design, touch-friendly navigation, mobile speed, WCAG accessibility</div>
+              </div>
+              <div class="score-buttons" id="btns-9">
+                <button class="score-btn" data-pillar="9" data-score="1">1</button>
+                <button class="score-btn" data-pillar="9" data-score="2">2</button>
+                <button class="score-btn" data-pillar="9" data-score="3">3</button>
+                <button class="score-btn" data-pillar="9" data-score="4">4</button>
+                <button class="score-btn" data-pillar="9" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLIANCE -->
+        <div class="category-block">
+          <div class="category-header" style="background:#7B3F9E;">
+            <span class="category-name">COMPLIANCE</span>
+            <div class="category-dots">
+              <div class="category-dot" id="dot-10">—</div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-top">
+              <div class="pillar-icon">⚖️</div>
+              <div class="pillar-info">
+                <div class="pillar-name">10. Legal &amp; POPIA Compliance</div>
+                <div class="pillar-desc">Privacy Policy, cookie consent, POPIA compliance, Terms &amp; Conditions, data handling</div>
+              </div>
+              <div class="score-buttons" id="btns-10">
+                <button class="score-btn" data-pillar="10" data-score="1">1</button>
+                <button class="score-btn" data-pillar="10" data-score="2">2</button>
+                <button class="score-btn" data-pillar="10" data-score="3">3</button>
+                <button class="score-btn" data-pillar="10" data-score="4">4</button>
+                <button class="score-btn" data-pillar="10" data-score="5">5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Progress counter -->
+      <div id="progress-counter">0 / 10 pillars scored</div>
+
+      <!-- Generate button -->
+      <button id="generate-btn" disabled>
+        Score all 10 pillars to generate report
+      </button>
+
+      <!-- Report section — hidden until generated -->
+      <div id="report-section">
+
+        <!-- Score banner — filled by JS -->
+        <div id="score-banner"></div>
+
+        <!-- Bar chart -->
+        <div id="bar-chart-section">
+          <div class="chart-label">PILLAR SCORES AT A GLANCE</div>
+          <div class="bar-row">
+            <div class="bar-icon">⚡</div>
+            <div class="bar-name">Performance &amp; Speed</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-1"><span class="bar-value" id="barval-1"></span></div></div>
+            <div class="bar-tag" id="bartag-1"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">🖥️</div>
+            <div class="bar-name">Uptime &amp; Hosting</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-2"><span class="bar-value" id="barval-2"></span></div></div>
+            <div class="bar-tag" id="bartag-2"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">💾</div>
+            <div class="bar-name">Backup &amp; Recovery</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-3"><span class="bar-value" id="barval-3"></span></div></div>
+            <div class="bar-tag" id="bartag-3"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">🛡️</div>
+            <div class="bar-name">Security &amp; WAF</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-4"><span class="bar-value" id="barval-4"></span></div></div>
+            <div class="bar-tag" id="bartag-4"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">🔒</div>
+            <div class="bar-name">SSL &amp; Encryption</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-5"><span class="bar-value" id="barval-5"></span></div></div>
+            <div class="bar-tag" id="bartag-5"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">🔑</div>
+            <div class="bar-name">Access Control</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-6"><span class="bar-value" id="barval-6"></span></div></div>
+            <div class="bar-tag" id="bartag-6"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">📊</div>
+            <div class="bar-name">Monitoring &amp; Analytics</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-7"><span class="bar-value" id="barval-7"></span></div></div>
+            <div class="bar-tag" id="bartag-7"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">🔍</div>
+            <div class="bar-name">SEO Architecture</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-8"><span class="bar-value" id="barval-8"></span></div></div>
+            <div class="bar-tag" id="bartag-8"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">📱</div>
+            <div class="bar-name">Mobile &amp; Accessibility</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-9"><span class="bar-value" id="barval-9"></span></div></div>
+            <div class="bar-tag" id="bartag-9"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-icon">⚖️</div>
+            <div class="bar-name">Legal &amp; POPIA</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-10"><span class="bar-value" id="barval-10"></span></div></div>
+            <div class="bar-tag" id="bartag-10"></div>
+          </div>
+        </div>
+
+        <!-- Priority recommendations — filled by JS in Step 6 -->
+        <div id="recommendations-section"></div>
+
+        <!-- Executive summary — filled by JS in Step 6 -->
+        <div id="executive-summary"></div>
+
+        <!-- Reset button -->
+        <button id="reset-btn" onclick="resetAudit()">↺ START NEW AUDIT</button>
+
+      </div>
+
+    </div>
+    <script>
+  // ── SITEPULSE SCORING ENGINE ──────────────────────────
+
+  // Score weights per pillar (higher = more critical)
+  const WEIGHTS = {
+    1: 1.2,  // Performance
+    2: 1.1,  // Uptime
+    3: 1.3,  // Backup
+    4: 1.4,  // Security
+    5: 1.3,  // SSL
+    6: 1.0,  // Access Control
+    7: 1.1,  // Monitoring
+    8: 1.2,  // SEO
+    9: 1.1,  // Mobile
+    10: 1.3  // POPIA
+  };
+
+  // Score labels and colours
+  const SCORE_LABELS = {
+    1: 'Critical',
+    2: 'Poor',
+    3: 'Acceptable',
+    4: 'Good',
+    5: 'Excellent'
+  };
+
+  const SCORE_COLORS = {
+    1: '#E11D1C',
+    2: '#E8733A',
+    3: '#E8B84B',
+    4: '#4CAF50',
+    5: '#1B8A3E'
+  };
+
+  const SCORE_BG = {
+    1: '#FFF0F0',
+    2: '#FFF5EF',
+    3: '#FFFBEF',
+    4: '#F0FFF0',
+    5: '#E8F8EE'
+  };
+
+  // Store for current scores — pillarId: score
+  const scores = {};
+
+  // Track how many pillars have been scored
+  let scoredCount = 0;
+
+  // ── BUTTON CLICK HANDLER ──────────────────────────────
+  document.querySelectorAll('.score-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const pillar = parseInt(this.getAttribute('data-pillar'));
+      const score  = parseInt(this.getAttribute('data-score'));
+
+      // Was this pillar previously unscored?
+      const wasUnscored = scores[pillar] === undefined;
+
+      // Save score
+      scores[pillar] = score;
+      if (wasUnscored) scoredCount++;
+
+      // Update button styles for this pillar
+      updateButtons(pillar, score);
+
+      // Update the dot in the category header
+      updateDot(pillar, score);
+
+      // Update progress counter
+      updateProgress();
+
+      // If all 10 scored, enable generate button
+      if (scoredCount === 10) {
+        enableGenerateButton();
+      }
+    });
+  });
+
+  // ── UPDATE BUTTON STYLES ──────────────────────────────
+  function updateButtons(pillar, selected) {
+    const group = document.getElementById('btns-' + pillar);
+    group.querySelectorAll('.score-btn').forEach(function(btn) {
+      const s = parseInt(btn.getAttribute('data-score'));
+      if (s === selected) {
+        btn.style.background    = SCORE_COLORS[selected];
+        btn.style.borderColor   = SCORE_COLORS[selected];
+        btn.style.color         = '#FFFFFF';
+        btn.style.transform     = 'scale(1.12)';
+      } else {
+        btn.style.background    = '#FAFAFA';
+        btn.style.borderColor   = '#DDDDDD';
+        btn.style.color         = '#666666';
+        btn.style.transform     = 'scale(1)';
+      }
+    });
+  }
+
+  // ── UPDATE CATEGORY DOT ───────────────────────────────
+  function updateDot(pillar, score) {
+    const dot = document.getElementById('dot-' + pillar);
+    if (dot) {
+      dot.textContent         = score;
+      dot.style.background    = SCORE_COLORS[score];
+    }
+  }
+
+  // ── PROGRESS COUNTER ──────────────────────────────────
+  function updateProgress() {
+    const counter = document.getElementById('progress-counter');
+    if (counter) {
+      counter.textContent = scoredCount + ' / 10 pillars scored';
+      if (scoredCount === 10) {
+        counter.style.color = '#1B8A3E';
+        counter.style.fontWeight = '800';
+      }
+    }
+  }
+
+  // ── CALCULATE OVERALL SCORE ───────────────────────────
+  function calculateScore() {
+    let weightedTotal = 0;
+    let maxWeighted   = 0;
+    for (let i = 1; i <= 10; i++) {
+      weightedTotal += (scores[i] || 0) * WEIGHTS[i];
+      maxWeighted   += 5 * WEIGHTS[i];
+    }
+    return Math.round((weightedTotal / maxWeighted) * 100);
+  }
+
+  // ── LETTER GRADE ──────────────────────────────────────
+  function getGrade(score) {
+    if (score >= 90) return { grade: 'A+', label: 'Excellent',     color: '#1B8A3E', bg: '#E8F8EE' };
+    if (score >= 80) return { grade: 'A',  label: 'Good',          color: '#4CAF50', bg: '#F0FFF0' };
+    if (score >= 70) return { grade: 'B',  label: 'Above Average', color: '#7CB342', bg: '#F3F9EC' };
+    if (score >= 60) return { grade: 'C',  label: 'Acceptable',    color: '#E8B84B', bg: '#FFFBEF' };
+    if (score >= 50) return { grade: 'D',  label: 'Below Average', color: '#E8733A', bg: '#FFF5EF' };
+    return             { grade: 'F',  label: 'Critical',      color: '#E11D1C', bg: '#FFF0F0' };
+  }
+
+  // ── ENABLE GENERATE BUTTON ────────────────────────────
+  function enableGenerateButton() {
+    const btn = document.getElementById('generate-btn');
+    if (btn) {
+      btn.disabled                  = false;
+      btn.style.background          = '#E11D1C';
+      btn.style.cursor              = 'pointer';
+      btn.style.boxShadow           = '0 4px 16px rgba(225,29,28,0.35)';
+      btn.textContent               = '⚡  GENERATE AUDIT REPORT';
+    }
+  }
+
+  // ── GENERATE BUTTON CLICK ─────────────────────────────
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('generate-btn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        if (scoredCount < 10) return;
+        const overall = calculateScore();
+        const grade   = getGrade(overall);
+        showScoreBanner(overall, grade);
+        document.getElementById('report-section')
+          .scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  });
+
+  // ── SCORE BANNER ──────────────────────────────────────
+  function showScoreBanner(overall, grade) {
+    const banner = document.getElementById('score-banner');
+    if (!banner) return;
+
+    const client  = document.getElementById('input-client').value  || 'Website';
+    const url     = document.getElementById('input-url').value     || '';
+    const auditor = document.getElementById('input-auditor').value || '—';
+    const today   = new Date().toLocaleDateString('en-ZA', {
+      day: '2-digit', month: 'long', year: 'numeric'
+    });
+
+    // Count critical / warning / passing
+    let critical = 0, warning = 0, passing = 0;
+    for (let i = 1; i <= 10; i++) {
+      if (scores[i] <= 2) critical++;
+      else if (scores[i] === 3) warning++;
+      else passing++;
+    }
+
+    banner.style.display = 'flex';
+    banner.innerHTML =
+      '<div style="text-align:center;min-width:90px;">' +
+        '<div style="font-size:56px;font-weight:900;color:' + grade.color + ';line-height:1;">' + grade.grade + '</div>' +
+        '<div style="font-size:11px;color:#888;letter-spacing:1px;">OVERALL GRADE</div>' +
+      '</div>' +
+      '<div style="width:1px;background:#333;align-self:stretch;"></div>' +
+      '<div style="text-align:center;min-width:80px;">' +
+        '<div style="font-size:48px;font-weight:900;color:#fff;line-height:1;">' + overall + '</div>' +
+        '<div style="font-size:11px;color:#888;letter-spacing:1px;">OUT OF 100</div>' +
+      '</div>' +
+      '<div style="width:1px;background:#333;align-self:stretch;"></div>' +
+      '<div style="flex:1;">' +
+        '<div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;">' +
+          (client || url) + ' — Web Architecture Audit' +
+        '</div>' +
+        '<div style="font-size:12px;color:#888;margin-bottom:10px;">' +
+          'Audited by ' + auditor + '  ·  ' + today +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<span style="background:#E11D1C;color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;">' + critical + ' CRITICAL</span>' +
+          '<span style="background:#E8733A;color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;">' + warning + ' WARNING</span>' +
+          '<span style="background:#1B8A3E;color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;">' + passing + ' PASSING</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // ── PILLAR DATA — NAMES, ICONS, LEVELS, RECOMMENDATIONS ──
+
+  const PILLARS = {
+    1: {
+      name: 'Performance & Speed', icon: '⚡',
+      levels: {
+        1: 'Scores below 30 on PageSpeed. No caching, no CDN. Loads 8+ seconds on mobile.',
+        2: 'Scores 30–49. Some images optimised but no CDN. Loads 5–8 seconds.',
+        3: 'Scores 50–69. Basic caching. Loads 3–5 seconds. CDN absent.',
+        4: 'Scores 70–89. Good caching and CDN. Loads 1.5–3 seconds.',
+        5: 'Scores 90+. Full CDN, aggressive caching. Loads under 1.5 seconds on mobile.'
+      },
+      recs: {
+        1: ['Install Cloudflare CDN (free tier) immediately','Compress all images using ShortPixel or Imagify','Install WP Rocket or W3 Total Cache plugin','Upgrade to quality managed hosting (Cloudways or Kinsta)','Run Google PageSpeed Insights and fix all critical issues'],
+        2: ['Enable Cloudflare CDN and configure caching rules','Convert images to WebP format site-wide','Minify CSS, JavaScript and HTML','Enable GZIP compression on the server','Address Largest Contentful Paint failures'],
+        3: ['Fine-tune CDN caching headers and TTL settings','Eliminate render-blocking resources','Implement lazy loading for below-fold images','Review and reduce third-party scripts'],
+        4: ['Optimise remaining Core Web Vitals failures','Review and prune unused CSS and JS','Implement resource hints — preload and prefetch'],
+        5: ['Maintain current performance — schedule quarterly audits','Monitor Core Web Vitals via Google Search Console']
+      }
+    },
+    2: {
+      name: 'Uptime & Reliable Hosting', icon: '🖥️',
+      levels: {
+        1: 'Shared budget hosting. No uptime monitoring. Site goes down regularly.',
+        2: 'Budget shared hosting with occasional downtime. No monitoring in place.',
+        3: 'Decent shared hosting with rare downtime. Basic uptime monitoring.',
+        4: 'Quality hosting with uptime monitoring active and alerts. 99.5%+ uptime.',
+        5: 'Premium managed hosting with 99.9%+ SLA. Active monitoring, instant SMS alerts.'
+      },
+      recs: {
+        1: ['Migrate to quality managed hosting — Cloudways, Kinsta or WP Engine','Install UptimeRobot free monitoring (checks every 5 minutes)','Configure SMS and email alerts for downtime','Evaluate SA-based hosting for local speed — Hetzner or RSAWEB'],
+        2: ['Upgrade hosting to VPS or managed WordPress tier','Set up UptimeRobot or Better Uptime monitoring now','Configure Cloudflare in front of existing hosting as buffer'],
+        3: ['Implement proper uptime monitoring with alerting','Evaluate hosting upgrade for better SLA guarantees','Configure Cloudflare to serve cached content during outages'],
+        4: ['Verify all alert channels are active','Review hosting SLA and document for client'],
+        5: ['Maintain monitoring schedule','Review hosting contract annually for better rates']
+      }
+    },
+    3: {
+      name: 'Backup & Disaster Recovery', icon: '💾',
+      levels: {
+        1: 'No backup system at all. If hacked or deleted, site is permanently gone.',
+        2: 'Manual backups done occasionally. Stored on the same server.',
+        3: 'Automated backups configured but stored on same server. Restore untested.',
+        4: 'Automated daily backups stored off-server. Restore tested. Basic staging.',
+        5: 'Automated daily off-server backups, 30-day retention. Restore tested monthly.'
+      },
+      recs: {
+        1: ['Install UpdraftPlus and configure backup to Google Drive immediately','Take a full manual backup right now before doing anything else','Set up automated daily backups with 30-day retention','Create a staging environment before making any changes'],
+        2: ['Migrate backups off-server to Google Drive, Dropbox or S3','Schedule automated daily backups — stop relying on manual process','Test the restore procedure on staging environment'],
+        3: ['Move backup storage off-server immediately','Test restore procedure — a backup never tested is worthless','Configure backup failure alerts'],
+        4: ['Schedule quarterly restore tests to verify backup integrity','Set up full staging environment for update testing'],
+        5: ['Maintain monthly restore tests','Review retention policy annually']
+      }
+    },
+    4: {
+      name: 'Security & WAF', icon: '🛡️',
+      levels: {
+        1: 'No WAF, no security plugin, default admin URL. Site is wide open to attacks.',
+        2: 'Security plugin installed but not configured. No WAF.',
+        3: 'Basic security plugin active. Login attempts limited. No WAF.',
+        4: 'Wordfence or Sucuri active with WAF. Login hardened with 2FA.',
+        5: 'Cloudflare WAF + security plugin. 2FA on all admin accounts. Weekly malware scans.'
+      },
+      recs: {
+        1: ['Install Wordfence Security plugin immediately and activate firewall','Change admin URL from /wp-admin to a custom path','Enable login attempt limiting — max 5 before lockout','Enable two-factor authentication on all admin accounts','Set up Cloudflare free tier as front-end WAF','Update all plugins, themes and WordPress core now'],
+        2: ['Configure existing security plugin properly — review all settings','Enable and configure the WAF rules','Change default admin URL','Enable 2FA on all admin accounts'],
+        3: ['Activate Web Application Firewall on security plugin','Set up Cloudflare as additional WAF layer','Disable XML-RPC if not needed','Hide WordPress version number'],
+        4: ['Implement Cloudflare WAF rules in addition to plugin','Review bot filtering settings','Conduct quarterly security audit'],
+        5: ['Maintain weekly malware scan schedule','Review WAF rules quarterly as threat landscape changes']
+      }
+    },
+    5: {
+      name: 'SSL Encryption & Data Protection', icon: '🔒',
+      levels: {
+        1: 'No SSL. Site runs HTTP. Browser shows Not Secure. All form data in plain text.',
+        2: 'SSL installed but not enforced. Some pages still on HTTP.',
+        3: 'SSL installed and enforced. Certificate expires soon or is self-signed.',
+        4: 'Valid auto-renewing SSL. HTTPS enforced site-wide. HSTS header present.',
+        5: 'A+ SSL rating. HSTS with preload. Auto-renewing cert. Data encrypted at rest.'
+      },
+      recs: {
+        1: ['Install SSL certificate immediately — Let\'s Encrypt is free','Configure forced HTTPS redirect for all pages','Update all internal links to HTTPS','Google marks HTTP sites as Not Secure — this is killing your ranking'],
+        2: ['Force all traffic to HTTPS via .htaccess or hosting panel','Fix all mixed content warnings','Verify SSL certificate auto-renewal is configured','Test SSL on SSL Labs — ssllabs.com/ssltest'],
+        3: ['Renew SSL certificate and configure auto-renewal','Add HSTS header to prevent SSL stripping attacks'],
+        4: ['Add HSTS preload directive','Test on SSL Labs — aim for A+ rating'],
+        5: ['Monitor SSL expiry dates proactively','Quarterly SSL Labs test to maintain A+ rating']
+      }
+    },
+    6: {
+      name: 'Access Control & Environments', icon: '🔑',
+      levels: {
+        1: 'Multiple people with full admin access. No logging. No staging. Shared passwords.',
+        2: 'All users are admins. No role separation. No staging environment.',
+        3: 'Some role separation but over-permissioned. No staging.',
+        4: 'Proper role-based access. 2FA on admin accounts. Basic staging.',
+        5: 'Least-privilege roles. 2FA enforced. Full staging pipeline. Activity logging.'
+      },
+      recs: {
+        1: ['Audit all user accounts — remove anyone who does not need access','Assign correct roles: admin only for technical users, editor for content','Enable 2FA on all admin accounts today','Install Activity Log plugin to track all user actions'],
+        2: ['Downgrade non-technical users from admin to appropriate roles','Enable 2FA on all admin accounts','Review and document who has access and why'],
+        3: ['Review all permissions against actual job requirements','Configure activity log alerts for suspicious actions','Build staging to production deployment workflow'],
+        4: ['Enforce 2FA for all roles not just admins','Review access log monthly'],
+        5: ['Quarterly access review — remove stale accounts','Review activity logs for anomalies monthly']
+      }
+    },
+    7: {
+      name: 'Monitoring & Analytics', icon: '📊',
+      levels: {
+        1: 'No analytics. No idea how many visitors, where from, or what they do.',
+        2: 'Old Universal Analytics installed but rarely checked. No Search Console.',
+        3: 'GA4 installed. Search Console connected. No conversion tracking.',
+        4: 'GA4 with events configured. Search Console monitored. Monthly review.',
+        5: 'Full GA4 implementation with conversion tracking. Monthly client reports.'
+      },
+      recs: {
+        1: ['Install Google Analytics 4 today — it is free','Verify Google Search Console and submit XML sitemap','Set up: pageview tracking, form submission events, phone click tracking','Install uptime monitoring via UptimeRobot free'],
+        2: ['Migrate from Universal Analytics to GA4 immediately — UA is dead','Connect Google Search Console to GA4','Configure key conversion events: form submissions, phone clicks, WhatsApp'],
+        3: ['Configure GA4 conversion events for all key actions','Review Search Console weekly for opportunities and errors','Implement heatmapping — Microsoft Clarity is free'],
+        4: ['Build automated monthly report for client','Set up GA4 alerts for traffic anomalies'],
+        5: ['Maintain monthly reporting cadence','Quarterly deep-dive analysis for growth opportunities']
+      }
+    },
+    8: {
+      name: 'SEO Architecture', icon: '🔍',
+      levels: {
+        1: 'No SEO. No sitemap. No meta tags. No Google Business Profile. Not indexed.',
+        2: 'SEO plugin installed but not configured. No sitemap submitted.',
+        3: 'SEO plugin configured. Sitemap submitted. Meta tags present but generic.',
+        4: 'Good on-page SEO. Local SEO configured. Schema markup on key pages.',
+        5: 'Comprehensive SEO. Schema markup site-wide. Google Business Profile optimised.'
+      },
+      recs: {
+        1: ['Install Yoast SEO or RankMath plugin immediately','Submit XML sitemap to Google Search Console','Claim and optimise Google Business Profile listing','Write unique title tags and meta descriptions for every page','Fix URL structure — use descriptive slugs not IDs'],
+        2: ['Configure SEO plugin properly — title templates, breadcrumbs, schema','Submit sitemap to Search Console and Bing Webmaster Tools','Set up Google Business Profile if not done'],
+        3: ['Add schema markup to key pages — LocalBusiness, Service, FAQ','Optimise Google Business Profile with photos, posts and services','Build industry-specific content pages for long-tail keyword ranking'],
+        4: ['Expand schema markup to all service pages','Start content marketing — blog targeting client questions','Build backlink strategy — local directories and industry associations'],
+        5: ['Maintain regular blog publishing schedule','Monitor keyword rankings monthly','Quarterly backlink audit and outreach']
+      }
+    },
+    9: {
+      name: 'Mobile & Accessibility', icon: '📱',
+      levels: {
+        1: 'Non-responsive desktop-only site. Completely broken on mobile.',
+        2: 'Technically responsive but poor mobile UX. Text too small. Navigation difficult.',
+        3: 'Responsive design works. Navigation functional. Some UX issues.',
+        4: 'Good mobile experience. Touch-friendly. Fast on mobile. Minor issues.',
+        5: 'Excellent mobile UX. Passes accessibility audit. Mobile PageSpeed 80+.'
+      },
+      recs: {
+        1: ['Critical — 70% of SA internet users are on mobile. Full responsive redesign required.','Switch to a mobile-first theme immediately','Ensure all buttons are at least 44x44px for touch','Add click-to-call on all phone numbers'],
+        2: ['Audit mobile experience on real devices across price ranges','Increase font size to minimum 16px for body text','Fix navigation — ensure hamburger menu works and is accessible','Add WhatsApp chat widget — high conversion in the SA market'],
+        3: ['Run accessibility audit using WAVE tool (free)','Fix colour contrast issues flagged by accessibility tools','Add alt text to all images if missing','Ensure forms are fully functional on mobile'],
+        4: ['Address remaining accessibility warnings','Test click-to-call and WhatsApp on mobile','Verify mobile speed score above 70'],
+        5: ['Maintain quarterly mobile UX review as device landscape evolves']
+      }
+    },
+    10: {
+      name: 'Legal & POPIA Compliance', icon: '⚖️',
+      levels: {
+        1: 'No Privacy Policy. No cookie notice. Collecting personal data with zero legal cover.',
+        2: 'Generic privacy policy copy-pasted. No cookie consent. No POPIA provisions.',
+        3: 'Privacy Policy present. Basic cookie notice. No POPIA Section 18 notice.',
+        4: 'Privacy Policy, cookie consent and T&Cs present. POPIA provisions included.',
+        5: 'Full POPIA compliance. Privacy Policy, cookie consent, T&Cs, data subject rights form.'
+      },
+      recs: {
+        1: ['URGENT: Collecting personal data without a Privacy Policy risks POPIA fines up to R10 million','Draft and publish a Privacy Policy specific to this business today','Add cookie consent banner — required by SA law','Add Terms and Conditions page','Name and publish Information Officer details'],
+        2: ['Replace generic privacy policy with a business-specific document','Add POPIA Section 18 notice — what data is collected and why','Implement proper cookie consent with opt-in and opt-out controls'],
+        3: ['Add POPIA-specific provisions to Privacy Policy','Name Information Officer in Privacy Policy and contact page','Add data subject rights request form'],
+        4: ['Document and publish data breach response procedure','Review Privacy Policy annually for regulatory changes'],
+        5: ['Annual POPIA compliance review','Monitor Information Regulator guidance for updates']
+      }
+    }
+  };
+
+  // ── POPULATE BAR CHART ────────────────────────────────────
+  function populateBarChart() {
+    for (var i = 1; i <= 10; i++) {
+      var s     = scores[i];
+      var bar   = document.getElementById('bar-' + i);
+      var val   = document.getElementById('barval-' + i);
+      var tag   = document.getElementById('bartag-' + i);
+      if (!bar || !val || !tag) continue;
+
+      var pct = (s / 5) * 100;
+      bar.style.width      = pct + '%';
+      bar.style.background = SCORE_COLORS[s];
+      val.textContent      = s + '/5';
+      tag.textContent      = SCORE_LABELS[s];
+      tag.style.background = SCORE_BG[s];
+      tag.style.color      = SCORE_COLORS[s];
+    }
+  }
+
+  // ── BUILD RECOMMENDATIONS ─────────────────────────────────
+  function buildRecommendations() {
+    var section = document.getElementById('recommendations-section');
+    if (!section) return;
+
+    // Sort pillars by weighted score ascending (worst first)
+    var sorted = [];
+    for (var i = 1; i <= 10; i++) {
+      sorted.push({ id: i, score: scores[i], weighted: scores[i] * WEIGHTS[i] });
+    }
+    sorted.sort(function(a, b) { return a.weighted - b.weighted; });
+
+    var critical = sorted.filter(function(p) { return p.score <= 2; });
+    var warning  = sorted.filter(function(p) { return p.score === 3; });
+    var passing  = sorted.filter(function(p) { return p.score >= 4; });
+
+    var html = '';
+
+    // ── CRITICAL ──
+    if (critical.length > 0) {
+      html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">';
+      html += '<div style="background:#E11D1C;color:#fff;padding:4px 14px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:1px;">🚨 CRITICAL — ACT IMMEDIATELY</div>';
+      html += '<div style="font-size:12px;color:#888;">These issues pose serious risk to the business</div>';
+      html += '</div>';
+
+      critical.forEach(function(p) {
+        var pillar = PILLARS[p.id];
+        html += buildRecCard(p.id, p.score, pillar, '#E11D1C', '#FFF0F0', '🚨');
+      });
+    }
+
+    // ── WARNING ──
+    if (warning.length > 0) {
+      html += '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 12px;">';
+      html += '<div style="background:#E8733A;color:#fff;padding:4px 14px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:1px;">⚠️ WARNING — SCHEDULE FOR IMPROVEMENT</div>';
+      html += '</div>';
+
+      warning.forEach(function(p) {
+        var pillar = PILLARS[p.id];
+        html += buildRecCard(p.id, p.score, pillar, '#E8733A', '#FFF5EF', '⚠️');
+      });
+    }
+
+    // ── PASSING ──
+    if (passing.length > 0) {
+      html += '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 12px;">';
+      html += '<div style="background:#1B8A3E;color:#fff;padding:4px 14px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:1px;">✅ PASSING — MAINTAIN & OPTIMISE</div>';
+      html += '</div>';
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">';
+
+      passing.forEach(function(p) {
+        var pillar = PILLARS[p.id];
+        html += '<div style="background:#fff;border-radius:10px;padding:14px 18px;';
+        html += 'box-shadow:0 2px 8px rgba(0,0,0,0.07);border-left:5px solid #1B8A3E;';
+        html += 'display:flex;align-items:center;gap:12px;">';
+        html += '<div style="font-size:20px;">' + pillar.icon + '</div>';
+        html += '<div style="flex:1;">';
+        html += '<div style="font-weight:700;font-size:13px;">' + pillar.name + '</div>';
+        html += '<div style="font-size:11px;color:#888;">' + SCORE_LABELS[p.score] + ' — ' + pillar.levels[p.score] + '</div>';
+        html += '</div>';
+        html += '<div style="background:' + SCORE_COLORS[p.score] + ';color:#fff;width:30px;height:30px;';
+        html += 'border-radius:6px;display:flex;align-items:center;justify-content:center;';
+        html += 'font-weight:900;font-size:15px;">' + p.score + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    section.innerHTML = html;
+
+    // Add toggle listeners for expandable cards
+    document.querySelectorAll('.rec-card-header').forEach(function(header) {
+      header.addEventListener('click', function() {
+        var body  = this.parentElement.querySelector('.rec-card-body');
+        var arrow = this.querySelector('.rec-arrow');
+        if (body.style.display === 'none' || body.style.display === '') {
+          body.style.display = 'block';
+          arrow.textContent  = '▲';
+        } else {
+          body.style.display = 'none';
+          arrow.textContent  = '▼';
+        }
+      });
+    });
+  }
+
+  // ── BUILD SINGLE RECOMMENDATION CARD ─────────────────────
+  function buildRecCard(id, score, pillar, borderColor, bgColor, emoji) {
+    var recs = pillar.recs[score];
+    var html = '';
+    html += '<div style="background:#fff;border-radius:10px;margin-bottom:12px;';
+    html += 'box-shadow:0 2px 8px rgba(0,0,0,0.07);overflow:hidden;border-left:5px solid ' + borderColor + ';">';
+
+    // Header (clickable)
+    html += '<div class="rec-card-header" style="padding:14px 20px;cursor:pointer;';
+    html += 'display:flex;align-items:center;gap:14px;">';
+    html += '<div style="font-size:22px;">' + pillar.icon + '</div>';
+    html += '<div style="flex:1;">';
+    html += '<div style="font-weight:800;font-size:14px;color:#1A1A1A;">' + id + '. ' + pillar.name + '</div>';
+    html += '<div style="font-size:12px;color:#888;">' + pillar.levels[score] + '</div>';
+    html += '</div>';
+    html += '<div style="background:' + borderColor + ';color:#fff;width:32px;height:32px;';
+    html += 'border-radius:6px;display:flex;align-items:center;justify-content:center;';
+    html += 'font-weight:900;font-size:16px;">' + score + '</div>';
+    html += '<div class="rec-arrow" style="color:#CCC;font-size:14px;margin-left:8px;">▼</div>';
+    html += '</div>';
+
+    // Body (hidden by default — click to expand)
+    html += '<div class="rec-card-body" style="display:none;padding:0 20px 16px 70px;">';
+    html += '<div style="font-size:12px;font-weight:700;color:' + borderColor + ';margin-bottom:8px;letter-spacing:1px;">RECOMMENDED ACTIONS:</div>';
+    recs.forEach(function(rec) {
+      html += '<div style="display:flex;gap:10px;margin-bottom:6px;">';
+      html += '<div style="color:' + borderColor + ';font-weight:800;flex-shrink:0;">→</div>';
+      html += '<div style="font-size:13px;color:#444;line-height:1.5;">' + rec + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  // ── BUILD EXECUTIVE SUMMARY ───────────────────────────────
+  function buildExecutiveSummary(overall, grade) {
+    var section = document.getElementById('executive-summary');
+    if (!section) return;
+
+    var client  = document.getElementById('input-client').value  || 'The website';
+    var auditor = document.getElementById('input-auditor').value || '—';
+    var today   = new Date().toLocaleDateString('en-ZA', {
+      day: '2-digit', month: 'long', year: 'numeric'
+    });
+
+    var critical = [], warning = [], passing = [];
+    for (var i = 1; i <= 10; i++) {
+      if (scores[i] <= 2)       critical.push(PILLARS[i].name);
+      else if (scores[i] === 3) warning.push(PILLARS[i].name);
+      else                      passing.push(PILLARS[i].name);
+    }
+
+    var summary = client + ' achieved an overall Web Architecture Health Score of ';
+    summary += overall + '/100 (' + grade.grade + ' — ' + grade.label + ') ';
+    summary += 'against the SitePulse 10-Pillar Professional Web Architecture Framework, ';
+    summary += 'audited by ' + auditor + ' on ' + today + '.';
+
+    if (critical.length > 0) {
+      summary += ' The audit identified ' + critical.length + ' critical issue';
+      summary += critical.length > 1 ? 's' : '';
+      summary += ' requiring immediate attention: ' + critical.join(', ') + '.';
+    }
+    if (warning.length > 0) {
+      summary += ' A further ' + warning.length + ' area';
+      summary += warning.length > 1 ? 's require' : ' requires';
+      summary += ' scheduled improvement: ' + warning.join(', ') + '.';
+    }
+    if (passing.length > 0) {
+      summary += ' ' + passing.length + ' pillar';
+      summary += passing.length > 1 ? 's are' : ' is';
+      summary += ' performing well and should be maintained.';
+    }
+
+    var html = '<div style="background:#0D0D0D;border-radius:10px;padding:24px 28px;';
+    html += 'margin-bottom:20px;border-left:5px solid #E11D1C;">';
+    html += '<div style="font-size:12px;font-weight:700;color:#E11D1C;';
+    html += 'letter-spacing:2px;margin-bottom:12px;">EXECUTIVE SUMMARY</div>';
+    html += '<div style="font-size:14px;color:#CCCCCC;line-height:1.8;">' + summary + '</div>';
+    html += '</div>';
+
+    section.innerHTML = html;
+  }
+
+  // ── WIRE UP GENERATE BUTTON ───────────────────────────────
+  // Override the existing generate button listener to also
+  // call bar chart, recommendations and executive summary
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('generate-btn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        if (scoredCount < 10) return;
+        var overall = calculateScore();
+        var grade   = getGrade(overall);
+
+        // Show report section
+        document.getElementById('report-section').style.display = 'block';
+
+        // Populate all sections
+        showScoreBanner(overall, grade);
+        populateBarChart();
+        buildRecommendations();
+        buildExecutiveSummary(overall, grade);
+
+        // Scroll to report
+        document.getElementById('report-section')
+          .scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  });
+
+  // ── RESET AUDIT ───────────────────────────────────────────
+  function resetAudit() {
+    // Clear scores
+    for (var key in scores) { delete scores[key]; }
+    scoredCount = 0;
+
+    // Reset all buttons
+    document.querySelectorAll('.score-btn').forEach(function(btn) {
+      btn.style.background  = '#FAFAFA';
+      btn.style.borderColor = '#DDDDDD';
+      btn.style.color       = '#666666';
+      btn.style.transform   = 'scale(1)';
+    });
+
+    // Reset all dots
+    for (var i = 1; i <= 10; i++) {
+      var dot = document.getElementById('dot-' + i);
+      if (dot) {
+        dot.textContent      = '—';
+        dot.style.background = 'rgba(255,255,255,0.2)';
+      }
+    }
+
+    // Reset progress counter
+    var counter = document.getElementById('progress-counter');
+    if (counter) {
+      counter.textContent      = '0 / 10 pillars scored';
+      counter.style.color      = '#888888';
+      counter.style.fontWeight = '600';
+    }
+
+    // Reset generate button
+    var genBtn = document.getElementById('generate-btn');
+    if (genBtn) {
+      genBtn.disabled         = true;
+      genBtn.style.background = '#CCCCCC';
+      genBtn.style.cursor     = 'not-allowed';
+      genBtn.style.boxShadow  = 'none';
+      genBtn.textContent      = 'Score all 10 pillars to generate report';
+    }
+
+    // Hide report section
+    document.getElementById('report-section').style.display = 'none';
+
+    // Clear form fields
+    document.getElementById('input-url').value     = '';
+    document.getElementById('input-client').value  = '';
+    document.getElementById('input-auditor').value = '';
+
+    // Scroll back to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+  </body>
+</html>
